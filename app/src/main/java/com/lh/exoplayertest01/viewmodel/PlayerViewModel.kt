@@ -4,6 +4,7 @@ import android.content.Context
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.ViewModelProvider
 import androidx.lifecycle.viewModelScope
+import com.google.android.exoplayer2.C
 import com.google.android.exoplayer2.ExoPlayer
 import com.google.android.exoplayer2.MediaItem
 import com.google.android.exoplayer2.Player
@@ -42,7 +43,12 @@ class PlayerViewModel(private val recordingRepository: RecordingRepository, priv
             addListener(object : Player.Listener {
                 override fun onPlaybackStateChanged(playbackState: Int) {
                     if (playbackState == Player.STATE_READY) {
-                        _exoPlayerDuration.value = duration
+                        val newDuration = duration
+                        if (newDuration != C.TIME_UNSET) {
+                            _exoPlayerDuration.value = newDuration
+                        } else {
+                            _exoPlayerDuration.value = 0L // Or some other default value
+                        }
                     }
                 }
             })

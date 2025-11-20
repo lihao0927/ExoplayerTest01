@@ -43,7 +43,7 @@ fun PlayerScreen(path: String, onBack: () -> Unit) {
         Log.i("lihao", "PlayerScreen: $path")
         GlobalScope.launch(Dispatchers.IO) {
 
-            M4aToAacParser.parseM4aFile(path)
+            M4aToAacParser.parseAacFile(path)
         }
     }
 
